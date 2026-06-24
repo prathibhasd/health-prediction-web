@@ -1,0 +1,174 @@
+<!-- templates/add_edit_patient.html - Add/Edit patient form -->
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Health Prediction App{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-user-plus"></i> {{ title }}</h1>
+        <p class="lead">Enter patient health information</p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-clipboard-list"></i> Patient Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label for="{{ form.full_name.id }}" class="form-label">
+                                <i class="fas fa-user"></i> Full Name *
+                            </label>
+                            {{ form.full_name() }}
+                            {% if form.full_name.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.full_name.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="mb-3">
+                            <label for="{{ form.date_of_birth.id }}" class="form-label">
+                                <i class="fas fa-calendar"></i> Date of Birth *
+                            </label>
+                            {{ form.date_of_birth() }}
+                            {% if form.date_of_birth.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.date_of_birth.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="{{ form.email.id }}" class="form-label">
+                                <i class="fas fa-envelope"></i> Email Address *
+                            </label>
+                            {{ form.email() }}
+                            {% if form.email.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.email.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Health Metrics Section -->
+                        <hr>
+                        <h6 class="mb-3"><i class="fas fa-heartbeat"></i> Health Metrics</h6>
+
+                        <!-- Glucose -->
+                        <div class="mb-3">
+                            <label for="{{ form.glucose.id }}" class="form-label">
+                                <i class="fas fa-vial"></i> Glucose Level (mg/dL) *
+                            </label>
+                            {{ form.glucose() }}
+                            <small class="form-text text-muted">Normal: 70-100 mg/dL (fasting)</small>
+                            {% if form.glucose.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.glucose.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Haemoglobin -->
+                        <div class="mb-3">
+                            <label for="{{ form.haemoglobin.id }}" class="form-label">
+                                <i class="fas fa-droplet"></i> Haemoglobin Level (g/dL) *
+                            </label>
+                            {{ form.haemoglobin() }}
+                            <small class="form-text text-muted">Normal: 12-17.5 g/dL (Women), 13.5-17.5 g/dL (Men)</small>
+                            {% if form.haemoglobin.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.haemoglobin.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Cholesterol -->
+                        <div class="mb-3">
+                            <label for="{{ form.cholesterol.id }}" class="form-label">
+                                <i class="fas fa-heartbeat"></i> Cholesterol Level (mg/dL) *
+                            </label>
+                            {{ form.cholesterol() }}
+                            <small class="form-text text-muted">Normal: Less than 200 mg/dL</small>
+                            {% if form.cholesterol.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in form.cholesterol.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="mt-4 d-flex gap-2">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                            <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Reference Info -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0"><i class="fas fa-info-circle"></i> Health Reference Values</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6>Glucose Level</h6>
+                            <ul class="small">
+                                <li><strong>Normal:</strong> 70-100 mg/dL</li>
+                                <li><strong>Fasting:</strong> Less than 100 mg/dL</li>
+                                <li><strong>Diabetes Risk:</strong> Over 140 mg/dL</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Haemoglobin Level</h6>
+                            <ul class="small">
+                                <li><strong>Women:</strong> 12-17.5 g/dL</li>
+                                <li><strong>Men:</strong> 13.5-17.5 g/dL</li>
+                                <li><strong>Low Risk:</strong> Below 12 g/dL</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Cholesterol Level</h6>
+                            <ul class="small">
+                                <li><strong>Normal:</strong> Less than 200 mg/dL</li>
+                                <li><strong>Borderline:</strong> 200-239 mg/dL</li>
+                                <li><strong>High:</strong> 240+ mg/dL</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
